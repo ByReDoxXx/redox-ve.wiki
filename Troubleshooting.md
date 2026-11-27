@@ -1,6 +1,6 @@
 [Home](Home) · [Installation](Installation) · [Guests](Guests) · [Backups](Backups) · [Networking and security](Networking-and-Security) · [Command line](Command-Line) · [Troubleshooting](Troubleshooting)
 
-> Türkçe: [../tr/Ana-Sayfa.md](Ana-Sayfa)
+> Türkçe: [Ana sayfa](Ana-Sayfa)
 
 # Troubleshooting
 

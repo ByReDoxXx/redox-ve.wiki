@@ -1,6 +1,6 @@
 [Ana sayfa](Ana-Sayfa) · [Kurulum](Kurulum) · [Konuklar](Konuklar) · [Yedekleme](Yedekleme) · [Ağ ve güvenlik](Ag-ve-Guvenlik) · [Komut satırı](Komut-Satiri) · [Sorun giderme](Sorun-Giderme)
 
-> English: [../en/Home.md](Home)
+> English: [Home](Home)
 
 # Kurulum
 
