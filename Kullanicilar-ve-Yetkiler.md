@@ -37,7 +37,10 @@ sağlayıcıyla **denenmedi**).
 ## Dört göz ilkesi
 
 `--four-eyes` ile yedek, konuk, ek disk, yedek işi ve kullanıcı silme hemen yapılmaz: **başka** bir yönetici
-onaylayınca yürür.
+onaylayınca yürür. Birini **yönetici yapmak** da onay ister (panelden eklenen yeni yönetici, onaylanana kadar izleyici
+olarak durur); yoksa tek bir yönetici kendine ikinci bir hesap açıp kendi isteğini onaylayabilirdi. Aynı nedenle bu
+ilke açıkken bir yönetici, **başka bir yöneticinin** parolasını ya da ikinci adımını panelden sıfırlayamaz, onun adına
+token üretemez; kurtarma yolu sunucudaki `redox user passwd`, `redox user totp-reset` komutlarıdır.
 
 ```bash
 redox approval list
@@ -68,12 +71,16 @@ ekleyebilir. Girişte parolaya ek olarak anahtar (ya da açıksa uygulama kodu) 
 ## Hesap sayfası ve token'lar
 
 Hesap sayfası (parola, ikinci adım, token üretme) yalnızca tarayıcıda oturum açarak kullanılır; API token'ıyla
-yapılan istekler reddedilir.
+yapılan istekler reddedilir. Token üretmek, ikinci adımı kurmak ya da kapatmak ve güvenlik anahtarı eklemek parolanızı
+yeniden ister: açık bırakılmış bir oturumla bunlar yapılamaz. Bu formlarda art arda beş hatalı parola, hesabın bu
+işlemlerini 15 dakika kilitler.
 
 ## Token süresi, oturumlar ve operatör yetkileri
 
 - Token oluştururken **Geçerlilik** seçilebilir (`--days N`).
 - *Hesabım* sayfasında açık oturumlar görülür ve kapatılır; yönetici *Kullanıcılar* sayfasından bir kullanıcının tüm
   oturumlarını kapatabilir.
+- Panelden operatör eklerken ya da bir hesabı operatör yaparken yetkiler ve kapsam aynı formda seçilir (kutular boş
+  gelir, en az biri işaretlenmelidir): hesap, sonradan daraltılana kadar her konukta her şeye yetkili kalmaz.
 - Operatör, güç / konsol / anlık görüntü / yedek yetkilerinin yalnızca bir kısmıyla sınırlandırılabilir
   (`redox user permits <ad> backup`).
